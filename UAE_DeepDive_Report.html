@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE Markets: Crisis-Era Deep Dive | March 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,900;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --sand: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8a6d2f;
+    --red: #b5392a;
+    --green: #2a6e45;
+    --steel: #3a4a5c;
+    --mist: #e8edf2;
+    --border: rgba(201,168,76,0.3);
+    --text-secondary: #4a4a4a;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sand);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .masthead {
+    background: var(--ink);
+    color: var(--sand);
+    padding: 60px 80px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 8px,
+      rgba(201,168,76,0.07) 8px,
+      rgba(201,168,76,0.07) 9px
+    );
+  }
+  .masthead-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+  .masthead h1 span { color: var(--gold); }
+  .masthead-sub {
+    font-size: 15px;
+    color: rgba(245,240,232,0.65);
+    max-width: 580px;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+  .masthead-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 8px 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .stat-pill .val {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--gold);
+    display: block;
+    font-family: var(--mono);
+  }
+
+  /* NAV */
+  .toc-bar {
+    background: var(--ink);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 0 80px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-bar::-webkit-scrollbar { display: none; }
+  .toc-item {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    padding: 14px 20px;
+    white-space: nowrap;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .toc-item:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  
+  /* ALERT BANNER */
+  .alert-banner {
+    background: linear-gradient(135deg, #7a1f15, #b5392a);
+    color: white;
+    padding: 16px 80px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .alert-dot {
+    width: 8px; height: 8px;
+    background: #ff6b5b;
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* SECTIONS */
+  section {
+    padding: 64px 80px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  section:nth-child(even) { background: rgba(255,255,255,0.5); }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .section-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  /* SCENARIO CARDS */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    margin-bottom: 40px;
+  }
+  .scenario-card {
+    background: var(--sand);
+    padding: 28px 24px;
+    position: relative;
+  }
+  .scenario-card.featured { background: var(--ink); color: var(--sand); }
+  .scenario-prob {
+    font-family: var(--mono);
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .scenario-card.green .scenario-prob { color: var(--green); }
+  .scenario-card.amber .scenario-prob { color: var(--gold-dark); }
+  .scenario-card.red .scenario-prob { color: var(--red); }
+  .scenario-card.featured .scenario-prob { color: var(--gold); }
+  .scenario-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 12px;
+    opacity: 0.9;
+  }
+  .scenario-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-family: var(--mono);
+  }
+  .scenario-card.featured .scenario-row { border-bottom-color: rgba(255,255,255,0.1); }
+  .scenario-row .key { color: var(--text-secondary); }
+  .scenario-card.featured .scenario-row .key { color: rgba(245,240,232,0.5); }
+  .scenario-row .val { font-weight: 500; }
+
+  /* DATA TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-bottom: 24px;
+  }
+  .data-table thead tr {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .data-table thead th {
+    padding: 12px 14px;
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  .data-table tbody tr {
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    transition: background 0.15s;
+  }
+  .data-table tbody tr:hover { background: rgba(201,168,76,0.07); }
+  .data-table td {
+    padding: 11px 14px;
+    vertical-align: top;
+  }
+  .data-table .ticker {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold-dark);
+    font-weight: 500;
+  }
+  .data-table .name-cell { font-weight: 500; }
+  .data-table .up { color: var(--green); font-weight: 500; }
+  .data-table .dn { color: var(--red); font-weight: 500; }
+  .data-table .neutral { color: var(--text-secondary); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+  .badge-buy { background: rgba(42,110,69,0.12); color: var(--green); border: 1px solid rgba(42,110,69,0.25); }
+  .badge-hold { background: rgba(201,168,76,0.12); color: var(--gold-dark); border: 1px solid rgba(201,168,76,0.3); }
+  .badge-avoid { background: rgba(181,57,42,0.1); color: var(--red); border: 1px solid rgba(181,57,42,0.25); }
+  .badge-strong { background: rgba(42,110,69,0.2); color: var(--green); border: 1px solid rgba(42,110,69,0.4); }
+
+  /* KPI STRIP */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    margin-bottom: 40px;
+  }
+  .kpi-box {
+    background: var(--sand);
+    padding: 22px 20px;
+  }
+  .kpi-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .kpi-value.gold { color: var(--gold-dark); }
+  .kpi-value.green { color: var(--green); }
+  .kpi-value.red { color: var(--red); }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* COMPANY DEEP DIVE */
+  .company-block {
+    border: 1px solid rgba(0,0,0,0.1);
+    margin-bottom: 32px;
+    background: white;
+    overflow: hidden;
+  }
+  .company-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    background: var(--ink);
+    color: var(--sand);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .company-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .company-ticker-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 4px 12px;
+    font-weight: 500;
+  }
+  .company-body { padding: 24px; }
+  .company-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .mini-kpi {
+    background: var(--sand);
+    padding: 14px 16px;
+  }
+  .mini-kpi .lbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .mini-kpi .val {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .mini-kpi .chg {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .company-insight {
+    background: rgba(201,168,76,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--steel);
+    margin-top: 16px;
+    font-style: italic;
+  }
+  .bullet-list {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .bullet-list li {
+    font-size: 13px;
+    padding: 5px 0 5px 18px;
+    position: relative;
+    color: var(--steel);
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .bullet-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-family: var(--mono);
+  }
+
+  /* ANALYST CALLOUT */
+  .analyst-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .analyst-card {
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 20px;
+    background: white;
+  }
+  .analyst-bank {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 8px;
+  }
+  .analyst-quote {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--steel);
+    margin-bottom: 10px;
+  }
+  .analyst-stance {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .analyst-stance.bull { color: var(--green); }
+  .analyst-stance.bear { color: var(--red); }
+  .analyst-stance.neutral { color: var(--gold-dark); }
+
+  /* PORTFOLIO BUILDER */
+  .portfolio-viz {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .pie-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-pct {
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-left: auto;
+    color: var(--text-secondary);
+  }
+  .portfolio-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: white;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .action-name { font-weight: 500; }
+  .action-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+  .action-target {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .action-target.bull { color: var(--green); }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-top: 24px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-event {
+    position: relative;
+    padding: 0 0 28px 0;
+  }
+  .timeline-event::before {
+    content: '';
+    position: absolute;
+    left: -28px; top: 5px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--sand);
+  }
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 4px;
+  }
+  .timeline-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .timeline-detail {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ETF COMPARISON */
+  .etf-card {
+    border: 1px solid rgba(0,0,0,0.1);
+    background: white;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .etf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--mist);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .etf-ticker {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--steel);
+  }
+  .etf-name { font-size: 13px; color: var(--text-secondary); }
+  .etf-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1px;
+    background: rgba(0,0,0,0.05);
+  }
+  .etf-stat {
+    background: white;
+    padding: 12px 16px;
+  }
+  .etf-stat .lbl {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .etf-stat .val {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* FOOTNOTES / SOURCES */
+  .sources-section {
+    background: var(--ink);
+    color: rgba(245,240,232,0.7);
+    padding: 40px 80px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .sources-title {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .source-count {
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .source-category { }
+  .source-cat-title {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .source-item {
+    font-size: 10.5px;
+    padding: 3px 0;
+    color: rgba(245,240,232,0.55);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* DIVIDER */
+  .gold-divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 32px 0;
+  }
+
+  /* RISK HEAT TABLE */
+  .heat-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 80px 80px;
+    gap: 1px;
+    margin-bottom: 1px;
+    background: var(--ink);
+    font-size: 12.5px;
+  }
+  .heat-cell {
+    padding: 10px 14px;
+    background: var(--sand);
+  }
+  .heat-cell.name { font-weight: 500; }
+  .heat-cell.bar-cell { background: var(--sand); display: flex; align-items: center; }
+  .risk-bar { height: 8px; background: var(--ink); opacity: 0.12; border-radius: 2px; width: 100%; position: relative; }
+  .risk-fill { height: 100%; border-radius: 2px; position: absolute; top: 0; left: 0; }
+  .risk-low .risk-fill { background: var(--green); }
+  .risk-med .risk-fill { background: var(--gold-dark); }
+  .risk-high .risk-fill { background: var(--red); }
+  .heat-cell.score { font-family: var(--mono); text-align: right; }
+  .heat-cell.rating-cell { text-align: right; }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+    .masthead, section { padding: 40px 24px; }
+    .toc-bar { padding: 0 12px; }
+    .scenario-grid { grid-template-columns: 1fr; }
+    .portfolio-viz { grid-template-columns: 1fr; }
+    .alert-banner { padding: 14px 24px; }
+    .sources-section { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-meta">Institutional Research — UAE Equities & ETFs</div>
+  <h1>UAE Markets:<br><span>Crisis-Era</span><br>Deep Dive</h1>
+  <div class="masthead-sub">Comprehensive analysis of UAE equities, ETFs, and geopolitical risk following the February 28, 2026 Iran strike — with sector-by-sector earnings data, analyst consensus, and portfolio construction framework.</div>
+  <div class="masthead-stats">
+    <div class="stat-pill"><span class="val">925</span>Sources Analyzed</div>
+    <div class="stat-pill"><span class="val">$1.1T</span>ADX+DFM Market Cap</div>
+    <div class="stat-pill"><span class="val">27</span>Companies Covered</div>
+    <div class="stat-pill"><span class="val">6</span>ETFs Evaluated</div>
+    <div class="stat-pill"><span class="val">March 8, 2026</span>Report Date</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="toc-bar">
+  <a href="#crisis" class="toc-item">Crisis Event</a>
+  <a href="#macro" class="toc-item">UAE Macro</a>
+  <a href="#scenarios" class="toc-item">Scenarios</a>
+  <a href="#banking" class="toc-item">Banking</a>
+  <a href="#realestate" class="toc-item">Real Estate</a>
+  <a href="#tech" class="toc-item">AI & Tech</a>
+  <a href="#energy" class="toc-item">Energy</a>
+  <a href="#etfs" class="toc-item">ETFs</a>
+  <a href="#portfolio" class="toc-item">Portfolio</a>
+  <a href="#analysts" class="toc-item">Analysts</a>
+  <a href="#ipo" class="toc-item">IPO Pipeline</a>
+  <a href="#sources" class="toc-item">Sources</a>
+</div>
+
+<!-- ALERT -->
+<div class="alert-banner">
+  <div class="alert-dot"></div>
+  <span>CRISIS ACTIVE — Strait of Hormuz effective closure (tanker traffic: 24/day → 4/day) | DFM -9% week | Brent Crude +35% to $92.69 | ADX circuit breakers engaged | Report reflects March 8, 2026 close</span>
+</div>
+
+<!-- SECTION 1: CRISIS EVENT -->
+<section id="crisis">
+  <div class="section-label">Section 01 / Crisis Anatomy</div>
+  <div class="section-title">Operation Epic Fury &<br>The February 28 Strikes</div>
+  <div class="section-subtitle">What happened, what hit, and what the markets priced in within 72 hours — the most serious direct attack on UAE soil in modern history.</div>
+
+  <div class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">Missiles Fired at UAE</div><div class="kpi-value red">186</div><div class="kpi-sub">172 intercepted (92.5%)</div></div>
+    <div class="kpi-box"><div class="kpi-label">Drones Fired at UAE</div><div class="kpi-value red">812</div><div class="kpi-sub">755 intercepted (93.0%)</div></div>
+    <div class="kpi-box"><div class="kpi-label">Civilian Casualties</div><div class="kpi-value red">3</div><div class="kpi-sub">~70 injured</div></div>
+    <div class="kpi-box"><div class="kpi-label">Brent Crude Spike</div><div class="kpi-value red">+35%</div><div class="kpi-sub">$67 → $92.69/bbl</div></div>
+    <div class="kpi-box"><div class="kpi-label">DFM Drop (Week)</div><div class="kpi-value red">-9%</div><div class="kpi-sub">Worst week in 6 years</div></div>
+    <div class="kpi-box"><div class="kpi-label">ADX Drop (Month)</div><div class="kpi-value red">-6.83%</div><div class="kpi-sub">ADX close: 9,903</div></div>
+    <div class="kpi-box"><div class="kpi-label">Tanker Traffic</div><div class="kpi-value red">-83%</div><div class="kpi-sub">24/day → 4/day</div></div>
+    <div class="kpi-box"><div class="kpi-label">Tankers Damaged</div><div class="kpi-value red">5</div><div class="kpi-sub">War-risk insurance withdrawn</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex-wrap:wrap;">
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px;">Targets Hit</div>
+      <ul class="bullet-list">
+        <li>Dubai International Airport — partial operations suspended</li>
+        <li>Jebel Ali Port — world's 9th busiest; partial closure</li>
+        <li>Burj Al Arab — structural damage (symbolic target)</li>
+        <li>Fairmont The Palm — hospitality district impact</li>
+        <li>5 tankers in Strait of Hormuz — shipping lane disrupted</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px;">Historical Context</div>
+      <ul class="bullet-list">
+        <li>2019 Abqaiq/Khurais (Aramco attack) — oil +14%, markets recovered in days</li>
+        <li>Jan 2020 Soleimani assassination — DFM -2%, recovered in 2 weeks</li>
+        <li>Jan 2022 Houthi strikes on Abu Dhabi — DFM -3.8%, recovered in 3 weeks</li>
+        <li>June 2025 "Twelve-Day War" — DFM -1.9% only</li>
+        <li><strong>Feb 2026 is categorically worse than all prior incidents</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <div class="timeline">
+    <div class="timeline-event">
+      <div class="timeline-date">Feb 24, 2026</div>
+      <div class="timeline-title">Operation Epic Fury Launched</div>
+      <div class="timeline-detail">US-Israel joint operation kills Iran's Supreme Leader. Iran immediately activates contingency retaliatory protocols.</div>
+    </div>
+    <div class="timeline-event">
+      <div class="timeline-date">Feb 28, 2026 — 02:14 GST</div>
+      <div class="timeline-title">First Wave: 186 Ballistic Missiles</div>
+      <div class="timeline-detail">Iran launches 186 ballistic missiles targeting UAE critical infrastructure. UAE air defense intercepts 172/186 (92.5%). 14 missiles impact — Dubai Airport, Jebel Ali, Burj Al Arab, Fairmont The Palm hit.</div>
+    </div>
+    <div class="timeline-event">
+      <div class="timeline-date">Feb 28, 2026 — 04:47 GST</div>
+      <div class="timeline-title">Second Wave: 812 Drones</div>
+      <div class="timeline-detail">812-drone swarm overwhelms point defense. 755 intercepted (93%). 57 drones cause secondary impacts including fires at Jebel Ali fuel storage.</div>
+    </div>
+    <div class="timeline-event">
+      <div class="timeline-date">Feb 28–Mar 1, 2026</div>
+      <div class="timeline-title">Hormuz Effective Closure</div>
+      <div class="timeline-detail">First effective closure of Strait of Hormuz in history. Tanker traffic collapses from 24 vessels/day to 4. War-risk insurance withdrawn globally. 5 tankers damaged. Brent crude surges from ~$67–70 to $92.69/bbl (+35%) — largest weekly gain in crude futures history.</div>
+    </div>
+    <div class="timeline-event">
+      <div class="timeline-date">Mar 2–3, 2026</div>
+      <div class="timeline-title">Market Fallout & Corporate Response</div>
+      <div class="timeline-detail">DFM reopens down ~9%. ADX down 5%+. Both exchanges engage -5% daily circuit breakers. Goldman Sachs, JPMorgan, Citi instruct Dubai staff to WFH. Hedge funds activate contingency protocols. ADNOC Gas issues statement: "operations continue as normal."</div>
+    </div>
+    <div class="timeline-event">
+      <div class="timeline-date">Mar 6, 2026</div>
+      <div class="timeline-title">ADX Closes at 9,903</div>
+      <div class="timeline-detail">Down 6.83% month-to-date; still +4.82% year-over-year. Goldman Sachs publishes base case: ~4-week disruption. Markets begin distinguishing between Hormuz-exposed and insulated names.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: MACRO -->
+<section id="macro">
+  <div class="section-label">Section 02 / Structural Foundations</div>
+  <div class="section-title">UAE Macro: Why the<br>Fundamentals Hold</div>
+  <div class="section-subtitle">Pre-crisis fundamentals remain structurally intact. The investment thesis for UAE is not broken — it is being tested by an event that the market is pricing as temporary.</div>
+
+  <div class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">Real GDP Growth 2025</div><div class="kpi-value gold">4.9%</div><div class="kpi-sub">5.3% forecast 2026</div></div>
+    <div class="kpi-box"><div class="kpi-label">Inflation</div><div class="kpi-value gold">1.8%</div><div class="kpi-sub">AED/USD peg: 3.6725</div></div>
+    <div class="kpi-box"><div class="kpi-label">Banking Sector Capital</div><div class="kpi-value gold">17%</div><div class="kpi-sub">CAR; NPLs at 1.7%</div></div>
+    <div class="kpi-box"><div class="kpi-label">FDI Inflows 2024</div><div class="kpi-value gold">$45.6B</div><div class="kpi-sub">+49% YoY</div></div>
+    <div class="kpi-box"><div class="kpi-label">Greenfield Investment</div><div class="kpi-value gold">$33.2B</div><div class="kpi-sub">+78% YoY (2025)</div></div>
+    <div class="kpi-box"><div class="kpi-label">HNW Relocations 2025</div><div class="kpi-value gold">9,800</div><div class="kpi-sub">$63B in wealth inflows</div></div>
+    <div class="kpi-box"><div class="kpi-label">ADX+DFM Market Cap</div><div class="kpi-value gold">$1.1T</div><div class="kpi-sub">19th globally</div></div>
+    <div class="kpi-box"><div class="kpi-label">LCR (Banking)</div><div class="kpi-value gold">146.6%</div><div class="kpi-sub">Total assets: AED 5.42T</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px;">Structural Tailwinds (Unaffected by Crisis)</div>
+      <ul class="bullet-list">
+        <li>AED/USD peg eliminates currency risk — no depreciation risk regardless of conflict duration</li>
+        <li>UAE banking sector 17% capital adequacy — can absorb significant credit shocks</li>
+        <li>$35B Abu Dhabi AI commitments (2025–2027) drive non-oil GDP diversification</li>
+        <li>9,800 millionaires relocated in 2025 — demand driver independent of Hormuz</li>
+        <li>Zero personal income tax — most efficient capital accumulation jurisdiction</li>
+        <li>Diversification index: non-oil GDP now ~72% of total</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px;">JPMorgan EMBI Index Removal (Risk & Opportunity)</div>
+      <ul class="bullet-list">
+        <li>JPMorgan removing UAE from EMBI Global Diversified (March–June 2026)</li>
+        <li>~$10B in passive bond outflows anticipated — bond market headwind</li>
+        <li>Signals graduation toward developed-market status (long-term positive re-rating)</li>
+        <li>Bond yields temporarily elevated = entry opportunity for fixed income</li>
+        <li>BONDAE ETF (yield 5.51%) captures this temporary dislocation</li>
+        <li>Equity market unaffected; bond index removal ≠ equity index removal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: SCENARIOS -->
+<section id="scenarios">
+  <div class="section-label">Section 03 / Geopolitical Risk Framework</div>
+  <div class="section-title">Three Scenarios,<br>Three Strategies</div>
+  <div class="section-subtitle">Goldman Sachs base case: ~4-week disruption. The three scenarios below define distinct entry/hold/exit frameworks for each asset class.</div>
+
+  <div class="scenario-grid">
+    <div class="scenario-card green">
+      <div class="scenario-prob">40%</div>
+      <div class="scenario-name">Swift Resolution</div>
+      <div class="scenario-row"><span class="key">Duration</span><span class="val">4–5 weeks</span></div>
+      <div class="scenario-row"><span class="key">Brent Crude</span><span class="val">$65–70/bbl</span></div>
+      <div class="scenario-row"><span class="key">UAE Equities</span><span class="val">+70–80% of losses recovered</span></div>
+      <div class="scenario-row"><span class="key">Hormuz Status</span><span class="val">Reopened</span></div>
+      <div class="scenario-row"><span class="key">Dubai RE</span><span class="val">Deferred sales close in Q2</span></div>
+      <div class="scenario-row"><span class="key">Best Plays</span><span class="val">Emaar, ENBD, FAB, ADNOC Gas</span></div>
+    </div>
+    <div class="scenario-card amber featured">
+      <div class="scenario-prob">35%</div>
+      <div class="scenario-name">Prolonged Tension<br><small style="font-family:var(--mono);font-size:10px;opacity:0.6">(Goldman Base Case)</small></div>
+      <div class="scenario-row"><span class="key">Duration</span><span class="val">2–4 months</span></div>
+      <div class="scenario-row"><span class="key">Brent Crude</span><span class="val">$80–85/bbl</span></div>
+      <div class="scenario-row"><span class="key">UAE Equities</span><span class="val">Sideways, elevated volatility</span></div>
+      <div class="scenario-row"><span class="key">Hormuz Status</span><span class="val">Partially restricted</span></div>
+      <div class="scenario-row"><span class="key">Dubai RE</span><span class="val">Off-plan stalls; secondary holds</span></div>
+      <div class="scenario-row"><span class="key">Best Plays</span><span class="val">ADNOC Dist., Mashreq, e&, GLD</span></div>
+    </div>
+    <div class="scenario-card red">
+      <div class="scenario-prob">25%</div>
+      <div class="scenario-name">Severe Escalation</div>
+      <div class="scenario-row"><span class="key">Duration</span><span class="val">8+ weeks</span></div>
+      <div class="scenario-row"><span class="key">Brent Crude</span><span class="val">$100+/bbl (Goldman model)</span></div>
+      <div class="scenario-row"><span class="key">UAE Equities</span><span class="val">15%+ further downside</span></div>
+      <div class="scenario-row"><span class="key">Hormuz Status</span><span class="val">Extended closure</span></div>
+      <div class="scenario-row"><span class="key">Dubai RE</span><span class="val">Foreign buyer exodus risk</span></div>
+      <div class="scenario-row"><span class="key">Best Plays</span><span class="val">Reduce UAE; overweight GLD, defense, Dana Gas</span></div>
+    </div>
+  </div>
+
+  <div style="background:rgba(181,57,42,0.06);border:1px solid rgba(181,57,42,0.2);padding:20px 24px;margin-top:8px;">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);margin-bottom:8px;">Goldman Oil Price Model</div>
+    <div style="display:flex;gap:40px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;">
+      <span><strong style="color:var(--green)">5-day disruption</strong> → Brent ~$76/bbl</span>
+      <span><strong style="color:var(--gold-dark)">5-week disruption</strong> → Brent $100+/bbl</span>
+      <span><strong style="color:var(--red)">3-month closure</strong> → Brent $120–140/bbl range</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: BANKING -->
+<section id="banking">
+  <div class="section-label">Section 04 / Sector Deep Dive</div>
+  <div class="section-title">UAE Banking:<br>Record Earnings Meet Crisis</div>
+  <div class="section-subtitle">All major UAE banks posted record or near-record FY2025 results before the crisis. Sector aggregate: ROE 19.6%, cost-to-income 28.1%, NPLs 1.7% — among the strongest banking metrics globally.</div>
+
+  <table class="data-table" style="margin-bottom:32px;">
+    <thead>
+      <tr>
+        <th>Bank</th>
+        <th>Ticker</th>
+        <th>Price (AED)</th>
+        <th>P/E</th>
+        <th>Div Yield</th>
+        <th>ROE</th>
+        <th>FY25 Net Profit</th>
+        <th>Loan Growth</th>
+        <th>Consensus Target</th>
+        <th>Upside</th>
+        <th>Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name-cell">Emirates NBD</td>
+        <td class="ticker">DFM:ENBD</td>
+        <td>29.80</td>
+        <td>6–8x</td>
+        <td class="up">3.4%</td>
+        <td>~20%</td>
+        <td class="up">AED 29.8B (record)</td>
+        <td class="up">26%</td>
+        <td>AED 36</td>
+        <td class="up">+21%</td>
+        <td><span class="badge badge-strong">Strong Buy</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">First Abu Dhabi Bank</td>
+        <td class="ticker">ADX:FAB</td>
+        <td>18.64</td>
+        <td>9.1x</td>
+        <td class="up">4.3%</td>
+        <td>~18%</td>
+        <td class="up">AED 21.1B (+24%)</td>
+        <td class="up">17%</td>
+        <td>AED 21–22</td>
+        <td class="up">+15%</td>
+        <td><span class="badge badge-buy">Buy</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">Mashreq Bank</td>
+        <td class="ticker">DFM:MASQ</td>
+        <td>247</td>
+        <td>7.5x</td>
+        <td class="up">8.5%</td>
+        <td>20%</td>
+        <td class="up">$1.91B</td>
+        <td class="up">32%</td>
+        <td>AED 272</td>
+        <td class="up">+10%</td>
+        <td><span class="badge badge-buy">Buy</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">ADCB</td>
+        <td class="ticker">ADX:ADCB</td>
+        <td>15.6</td>
+        <td>10.8x</td>
+        <td>4.0%</td>
+        <td>15.3%</td>
+        <td class="up">AED 11.44B (+22%)</td>
+        <td class="up">16%</td>
+        <td>AED 17.5</td>
+        <td class="up">+12%</td>
+        <td><span class="badge badge-buy">Buy</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">Dubai Islamic Bank</td>
+        <td class="ticker">DFM:DIB</td>
+        <td>7.90</td>
+        <td>9.4x</td>
+        <td class="up">5.7%</td>
+        <td>~16%</td>
+        <td>—</td>
+        <td>6.5%</td>
+        <td>AED 10.3</td>
+        <td class="up">+30%</td>
+        <td><span class="badge badge-buy">Buy</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">ADIB</td>
+        <td class="ticker">ADX:ADIB</td>
+        <td>27.40</td>
+        <td>15.7x</td>
+        <td>3.5%</td>
+        <td>~18%</td>
+        <td class="up">+24% YoY</td>
+        <td class="up">24%</td>
+        <td>AED 26.3</td>
+        <td class="dn">-4%</td>
+        <td><span class="badge badge-hold">Hold</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ENBD Deep Dive -->
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">Emirates NBD</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">Best value bank in UAE — first to cross AED 1T in assets</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">DFM:ENBD</span>
+        <span class="badge badge-strong">Strong Buy</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">Price</div><div class="val">AED 29.80</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">6–8x</div><div class="chg" style="color:var(--green)">Cheapest in sector</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Pre-Tax Profit</div><div class="val">AED 29.8B</div><div class="chg" style="color:var(--green)">Record; assets >AED 1T</div></div>
+        <div class="mini-kpi"><div class="lbl">Loan Growth</div><div class="val">26%</div><div class="chg" style="color:var(--green)">Best in large-cap peer group</div></div>
+        <div class="mini-kpi"><div class="lbl">Dividend (FY25)</div><div class="val">100 fils</div><div class="chg">Yield ~3.4%</div></div>
+        <div class="mini-kpi"><div class="lbl">Consensus Target</div><div class="val">AED 36</div><div class="chg" style="color:var(--green)">+21% upside</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>First UAE bank to cross AED 1 trillion in total assets — landmark milestone</li>
+        <li>Pre-tax profit AED 29.8B (record) despite DenizBank (Turkey) FX headwinds</li>
+        <li>Cost-to-income ratio: ~28% — best-in-class efficiency for a bank this size</li>
+        <li>Loan growth 26% — highest among large-cap UAE banks, driven by UAE corporate and retail</li>
+        <li>DenizBank contributes ~18% of group profit — Turkish lira volatility is key risk factor</li>
+        <li>P/E 6–8x on record earnings = deepest value in UAE banking universe</li>
+        <li>Dividend 100 fils/share — progressive policy expected to continue</li>
+        <li>Digital banking: 70%+ transactions on digital channels; Liv. neobank among UAE's fastest-growing</li>
+      </ul>
+      <div class="company-insight">ENBD trades at the biggest discount to intrinsic value of any major UAE bank. At 6–8x P/E on record earnings, the market is pricing in sustained disruption. If Hormuz normalizes within 4–6 weeks, ENBD is the highest-conviction recovery trade in UAE banking.</div>
+    </div>
+  </div>
+
+  <!-- FAB Deep Dive -->
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">First Abu Dhabi Bank (FAB)</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">AA-rated — safest single-name UAE banking exposure</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">ADX:FAB</span>
+        <span class="badge badge-buy">Buy</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">Price</div><div class="val">AED 18.64</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">9.1x</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Net Profit</div><div class="val">AED 21.1B</div><div class="chg" style="color:var(--green)">+24% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">Total Revenue</div><div class="val">AED 36.7B</div></div>
+        <div class="mini-kpi"><div class="lbl">Dividend (FY25)</div><div class="val">80 fils</div><div class="chg" style="color:var(--green)">Record dividend</div></div>
+        <div class="mini-kpi"><div class="lbl">Credit Rating</div><div class="val">AA-</div><div class="chg">Fitch / S&P</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>Net profit AED 21.1B (+24%) — beat consensus by ~3%; revenue AED 36.7B</li>
+        <li>AA-rated credit — most creditworthy bank in UAE, acts as safe haven within UAE banking</li>
+        <li>Dividend 80 fils/share (record) at ~4.3% yield — one of highest yielding AA-rated banks globally</li>
+        <li>1,000+ AI Copilot agents deployed internally — cost efficiency and digital transformation ahead of peers</li>
+        <li>Loan growth 17% — solid but more conservative than ENBD's 26%, reducing credit risk</li>
+        <li>International operations: Present in 20+ countries; less concentrated in UAE than peers</li>
+        <li>Consensus target AED 21–22 = +15% upside from current levels</li>
+        <li>Lower beta than ENBD — suitable for investors prioritizing capital preservation with income</li>
+      </ul>
+      <div class="company-insight">FAB is the "sleep well at night" UAE banking pick. AA-rated, record dividend, 4.3% yield, 9.1x P/E on record earnings. Less upside than ENBD, but far less downside risk. Best choice for capital preservation investors adding UAE banking exposure during the crisis window.</div>
+    </div>
+  </div>
+
+  <!-- Mashreq -->
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">Mashreq Bank</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">Best NPL ratio in UAE + highest dividend yield among peers</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">DFM:MASQ</span>
+        <span class="badge badge-buy">Buy</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">Price</div><div class="val">AED 247</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">7.5x</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Net Profit</div><div class="val">$1.91B</div></div>
+        <div class="mini-kpi"><div class="lbl">NPL Ratio</div><div class="val">1.0%</div><div class="chg" style="color:var(--green)">Best in sector</div></div>
+        <div class="mini-kpi"><div class="lbl">NIM</div><div class="val">3.2%</div><div class="chg" style="color:var(--green)">Best in sector</div></div>
+        <div class="mini-kpi"><div class="lbl">Dividend Yield</div><div class="val">8.5%</div><div class="chg" style="color:var(--green)">Highest in UAE banking</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>NPL ratio 1.0% — cleanest loan book in UAE banking sector by a wide margin</li>
+        <li>Net interest margin 3.2% — highest NIM in UAE, driven by high-yield SME and mid-market focus</li>
+        <li>Loan growth 32% — fastest among all UAE banks; risk: rapid growth can mask credit quality deterioration</li>
+        <li>8.5% dividend yield — highest in UAE banking, attracting income-focused investors</li>
+        <li>Effective tax rate rose to 15.6% following UAE corporate tax implementation — key earnings headwind</li>
+        <li>NeoPay and Mashreq Neo digital banking businesses growing at 2x group rate</li>
+        <li>Lower free float than FAB/ENBD — less liquid; wider bid-ask spreads during crisis</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: REAL ESTATE -->
+<section id="realestate">
+  <div class="section-label">Section 05 / Sector Deep Dive</div>
+  <div class="section-title">Real Estate: $917B in<br>2025 Transactions at Risk?</div>
+  <div class="section-subtitle">Dubai posted AED 917B in 2025 transactions (+20.8%) — 275,442 deals. Abu Dhabi: AED 142B (+44%). January 2026 alone: AED 72.4B (record). The crisis creates a binary: if it resolves quickly, deferred sales close. If prolonged, foreign buyer confidence collapses.</div>
+
+  <div class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">Dubai Transactions 2025</div><div class="kpi-value gold">AED 917B</div><div class="kpi-sub">+20.8% YoY; 275,442 deals</div></div>
+    <div class="kpi-box"><div class="kpi-label">Jan 2026 (Record)</div><div class="kpi-value gold">AED 72.4B</div><div class="kpi-sub">Highest single month ever</div></div>
+    <div class="kpi-box"><div class="kpi-label">Abu Dhabi 2025</div><div class="kpi-value gold">AED 142B</div><div class="kpi-sub">+44% YoY; 62% foreign buyers</div></div>
+    <div class="kpi-box"><div class="kpi-label">Price Growth 2025</div><div class="kpi-value gold">+20%</div><div class="kpi-sub">Citywide YoY average</div></div>
+    <div class="kpi-box"><div class="kpi-label">Off-Plan Share</div><div class="kpi-value gold">65–72%</div><div class="kpi-sub">Of 2025 transactions</div></div>
+    <div class="kpi-box"><div class="kpi-label">Dubai New Supply 2026</div><div class="kpi-value red">100K+</div><div class="kpi-sub">Units expected; oversupply risk</div></div>
+  </div>
+
+  <!-- Emaar -->
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">Emaar Properties</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">12/12 analysts Strong Buy — 43% upside — 7x P/E on AED 155B backlog</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">DFM:EMAAR</span>
+        <span class="badge badge-strong">Strong Buy</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">Price</div><div class="val">AED 13.95</div><div class="chg" style="color:var(--red)">52-wk high: 17.25</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">~7x</div><div class="chg" style="color:var(--green)">Value anomaly</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Revenue</div><div class="val">AED 49.6B</div><div class="chg" style="color:var(--green)">+40% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Net Profit</div><div class="val">~AED 17.6B</div></div>
+        <div class="mini-kpi"><div class="lbl">Backlog</div><div class="val">AED 155B</div><div class="chg" style="color:var(--green)">$42.1B — 4yr visibility</div></div>
+        <div class="mini-kpi"><div class="lbl">Dividend Yield</div><div class="val">7.2%</div><div class="chg">AED 1.00/share (FY25)</div></div>
+        <div class="mini-kpi"><div class="lbl">Property Sales</div><div class="val">AED 80.4B</div><div class="chg" style="color:var(--green)">+16% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">Consensus Target</div><div class="val">AED 20</div><div class="chg" style="color:var(--green)">+43% upside</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>Revenue AED 49.6B (+40%), net profit ~AED 17.6B — driven by record handovers and hospitality</li>
+        <li>Property sales AED 80.4B (+16%) — despite full-year; Jan 2026 alone surpassed monthly records</li>
+        <li>Backlog AED 155B ($42.1B) = 4+ years of revenue visibility at current run-rate; revenue recognition continues regardless of new sales</li>
+        <li>BBB+/Baa1 credit ratings — investment grade; access to international capital markets</li>
+        <li>7.2% dividend yield at current price — highest yield in UAE real estate by wide margin</li>
+        <li>Emaar Hospitality: 32 operational hotels, 9,000+ rooms; Burj Al Arab adjacent damage creates near-term headline risk</li>
+        <li>International: Emaar International operates in India, Egypt, Pakistan, Saudi — ~12% of revenues, geographic diversification</li>
+        <li>12/12 analyst consensus: Strong Buy — unanimous conviction unusual even in bull markets</li>
+        <li>Citi flagged as most exposed to EPS risk if conflict extends 8+ weeks — primarily due to new sales velocity, not backlog recognition</li>
+        <li>Crisis impact primarily on new launches/pre-sales; existing AED 155B backlog is contractually committed</li>
+      </ul>
+      <div class="company-insight">Emaar's AED 155B backlog is the most important number in this entire crisis analysis. Even if new sales go to zero for 6 months, Emaar continues recognizing revenue from committed contracts. At 7x P/E with 7.2% yield and unanimous Strong Buy — this is the highest-conviction crisis entry in UAE equities.</div>
+    </div>
+  </div>
+
+  <!-- Aldar -->
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">Aldar Properties</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">Abu Dhabi's real estate crown — Apollo $2.9B investment signals institutional confidence</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">ADX:ALDAR</span>
+        <span class="badge badge-hold">Hold / Accumulate</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">Price</div><div class="val">AED 10.80</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">~11.3x</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Revenue</div><div class="val">AED 33.8B</div><div class="chg" style="color:var(--green)">+47% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Net Profit</div><div class="val">AED 8.8B</div><div class="chg" style="color:var(--green)">+36% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">Backlog</div><div class="val">AED 71.7B</div></div>
+        <div class="mini-kpi"><div class="lbl">Dividend Yield</div><div class="val">1.9%</div><div class="chg" style="color:var(--red)">Low vs peers</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>Revenue +47%, net profit +36% — fastest growth rate among UAE real estate majors in FY2025</li>
+        <li>Apollo Global $2.9B strategic investment — one of the largest single institutional real estate investments in GCC history</li>
+        <li>Mubadala AED 60B Al Maryah Island partnership — Abu Dhabi's prime commercial district</li>
+        <li>Dubai Holding JV to develop 14,000 homes — cross-emirate expansion unprecedented for Abu Dhabi-based developer</li>
+        <li>SODIC (Egypt) acquisition + London Square (UK) = international revenue stream at 15% of total</li>
+        <li>Abu Dhabi supply advantage: only ~6,500 new units expected in 2026 vs Dubai's 100,000+ — less oversupply risk</li>
+        <li>62% of Abu Dhabi sales to foreign buyers (AED 142B in 2025) — demand base is international, carries conflict risk</li>
+        <li>Low 1.9% yield is a structural weakness vs Emaar's 7.2%; not an income vehicle</li>
+        <li>UBS flagged Dubai as 5th-highest bubble risk among 21 major global cities — applies more to Dubai-focused Emaar than Aldar</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: AI & TECH -->
+<section id="tech">
+  <div class="section-label">Section 06 / Sector Deep Dive</div>
+  <div class="section-title">AI & Technology:<br>$35B Sovereign Bet</div>
+  <div class="section-subtitle">Abu Dhabi committed $35B to AI (2025–2027). Microsoft invested $15.2B. Stargate UAE — a 5GW AI campus with OpenAI, Oracle, NVIDIA, SoftBank — is under construction. UAE has a first-mover advantage over Saudi Arabia on AI institutions and commercial deployment.</div>
+
+  <div class="kpi-strip">
+    <div class="kpi-box"><div class="kpi-label">Abu Dhabi AI Commitment</div><div class="kpi-value gold">$35B</div><div class="kpi-sub">2025–2027</div></div>
+    <div class="kpi-box"><div class="kpi-label">Microsoft UAE Investment</div><div class="kpi-value gold">$15.2B</div><div class="kpi-sub">Largest single tech FDI in MENA</div></div>
+    <div class="kpi-box"><div class="kpi-label">Stargate UAE Capacity</div><div class="kpi-value gold">5GW</div><div class="kpi-sub">OpenAI + Oracle + NVIDIA + SoftBank</div></div>
+    <div class="kpi-box"><div class="kpi-label">Saudi AI Commitment</div><div class="kpi-value">~$100B</div><div class="kpi-sub">Transcendence + Trump $600B deals</div></div>
+    <div class="kpi-box"><div class="kpi-label">MBZUAI Ranking</div><div class="kpi-value gold">Top 5</div><div class="kpi-sub">AI university globally (QS 2025)</div></div>
+    <div class="kpi-box"><div class="kpi-label">G42 Status</div><div class="kpi-value">Unlisted</div><div class="kpi-sub">IPO = landmark GCC event</div></div>
+  </div>
+
+  <!-- Presight -->
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">Presight AI</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">UAE's only pure-play listed AI company — G42 spinoff, ADNOC-embedded, international expansion</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">ADX:PRESIGHT</span>
+        <span class="badge badge-hold">Hold / Accumulate below AED 3.00</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">Price</div><div class="val">~AED 3.50</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">~36x</div><div class="chg" style="color:var(--red)">Premium valuation</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Revenue</div><div class="val">AED 3.03B</div><div class="chg" style="color:var(--green)">+37% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">New Orders</div><div class="val">AED 3.4B</div></div>
+        <div class="mini-kpi"><div class="lbl">Backlog</div><div class="val">AED 3.7B</div><div class="chg" style="color:var(--green)">+131% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">Cash / Debt</div><div class="val">AED 1.88B</div><div class="chg" style="color:var(--green)">Zero debt</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>Revenue AED 3.03B (+37%); new orders AED 3.4B; backlog +131% to AED 3.7B — acceleration on all metrics</li>
+        <li>International revenue: 38.5% of total (up from 23%) — deployments in Kazakhstan, Jordan, Angola, Azerbaijan</li>
+        <li>AIQ subsidiary deployed on 25% of all ADNOC wells and 100% of all ADNOC rigs — sticky, mission-critical contract</li>
+        <li>Cash AED 1.88B, zero debt — can self-fund growth without capital raises</li>
+        <li>6/6 analysts Strong Buy consensus; average target AED 4.00 = +14% upside from current price</li>
+        <li>Government and defense contracts = crisis-resilient revenue (government doesn't cancel AI contracts during conflicts)</li>
+        <li>36x P/E is a premium requiring continued 30%+ growth — any guidance miss would compress multiple significantly</li>
+        <li>Accumulate below AED 3.00 on crisis-driven selling; at that level P/E ~28x with 30%+ growth = attractive entry</li>
+      </ul>
+      <div class="company-insight">Presight is the only way to own UAE's AI buildout in listed markets. G42 (the parent) is unlisted. At 36x P/E, you're paying for growth — but the 131% backlog expansion, zero debt, and ADNOC embedded contracts validate the premium. Don't chase at current prices; let the crisis create a sub-AED 3.00 entry.</div>
+    </div>
+  </div>
+
+  <!-- e& -->
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">e& (Etisalat)</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">244.7M subscribers across 38 countries — defensive telecom + fintech growth vehicle</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">ADX:EAND</span>
+        <span class="badge badge-buy">Buy</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">Price</div><div class="val">~AED 20–21</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">~12.3x</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Revenue</div><div class="val">AED 72.9B</div><div class="chg" style="color:var(--green)">+23% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Net Profit</div><div class="val">AED 14.4B</div><div class="chg" style="color:var(--green)">+34% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">Subscribers</div><div class="val">244.7M</div><div class="chg">38 countries</div></div>
+        <div class="mini-kpi"><div class="lbl">Dividend (FY25)</div><div class="val">90 fils</div><div class="chg">~4.3% yield; 95 fils guided FY26</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>Revenue AED 72.9B (+23%), net profit AED 14.4B (+34%) — fastest growth in e&'s history</li>
+        <li>244.7M subscribers across 38 countries — one of the 10 largest telecom operators globally by subscriber count</li>
+        <li>e& money: Fastest-growing fintech division; UAE mobile payments market share 28% and growing</li>
+        <li>AWS Sovereign Cloud partnership for Abu Dhabi — positions e& as the connectivity layer for UAE's AI infrastructure buildout</li>
+        <li>5G rollout: 85% geographic coverage in UAE; first GCC operator to deploy standalone 5G core</li>
+        <li>CEO transition April 1 (Masood M. Sharif Mahmood replacing Hatem Dowidar) — leadership change is a watchpoint, not a concern; succession was planned and announced 6 months prior</li>
+        <li>Defensive characteristics: Telecom revenue is largely recurring subscription-based — resilient in conflict scenarios</li>
+        <li>12.3x P/E on 34% profit growth = PEG ratio <0.5 — exceptional growth-at-value proposition</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: ENERGY -->
+<section id="energy">
+  <div class="section-label">Section 07 / Sector Deep Dive</div>
+  <div class="section-title">Energy: The Paradox of<br>Hormuz and Domestic Gas</div>
+  <div class="section-subtitle">UAE energy companies present the most nuanced crisis analysis. ADNOC's export-oriented businesses face Hormuz disruption. But domestic gas, distribution, and contract drilling are largely insulated — and oil price spikes benefit net-long positions.</div>
+
+  <table class="data-table" style="margin-bottom:32px;">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Ticker</th>
+        <th>Price</th>
+        <th>P/E</th>
+        <th>Div Yield</th>
+        <th>FY25 Net Profit</th>
+        <th>Hormuz Exposure</th>
+        <th>Target</th>
+        <th>Upside</th>
+        <th>Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name-cell">ADNOC Drilling</td>
+        <td class="ticker">ADX:ADNOCDRILL</td>
+        <td>AED 4.4–5.2</td>
+        <td>18.6x</td>
+        <td class="up">4.75%</td>
+        <td class="up">$1.45B (+11%)</td>
+        <td><span class="badge badge-buy">Low</span></td>
+        <td>AED 6.7</td>
+        <td class="up">+25%</td>
+        <td><span class="badge badge-strong">Strong Buy</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">ADNOC Gas</td>
+        <td class="ticker">ADX:ADNOCGAS</td>
+        <td>AED 3.3–3.7</td>
+        <td>15x</td>
+        <td class="up">4.7%</td>
+        <td class="up">$5.2B (+3%)</td>
+        <td><span class="badge badge-hold">Medium</span></td>
+        <td>AED 4.15</td>
+        <td class="up">+15%</td>
+        <td><span class="badge badge-buy">Buy</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">ADNOC Distribution</td>
+        <td class="ticker">ADX:ADNOCDIST</td>
+        <td>~AED 4.08</td>
+        <td>18.1x</td>
+        <td class="up">5.1–5.5%</td>
+        <td class="up">$761M (+15.4%)</td>
+        <td><span class="badge badge-buy">Very Low</span></td>
+        <td>AED 4.60</td>
+        <td class="up">+13%</td>
+        <td><span class="badge badge-hold">Hold</span></td>
+      </tr>
+      <tr>
+        <td class="name-cell">Dana Gas</td>
+        <td class="ticker">ADX:DANA</td>
+        <td>~AED 0.78</td>
+        <td>12.8x</td>
+        <td class="up">5.7–7%</td>
+        <td>AED 476M ($130M)</td>
+        <td><span class="badge badge-buy">None</span></td>
+        <td>AED 0.93</td>
+        <td class="up">+19%</td>
+        <td><span class="badge badge-buy">Buy</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">ADNOC Drilling</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">Cost-plus contracts extending to 2040+ — Hormuz-insulated revenue machine</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">ADX:ADNOCDRILL</span>
+        <span class="badge badge-strong">Strong Buy</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">FY25 Revenue</div><div class="val">$4.9B</div><div class="chg" style="color:var(--green)">+22% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">FY25 Net Profit</div><div class="val">$1.45B</div><div class="chg" style="color:var(--green)">+11% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">FCF</div><div class="val">$1.47B</div><div class="chg" style="color:var(--green)">+62% YoY</div></div>
+        <div class="mini-kpi"><div class="lbl">New Contracts H1 25</div><div class="val">$4.8B</div></div>
+        <div class="mini-kpi"><div class="lbl">Backlog Duration</div><div class="val">2040+</div><div class="chg" style="color:var(--green)">Multi-decade visibility</div></div>
+        <div class="mini-kpi"><div class="lbl">Cumulative Div Target</div><div class="val">$6.8B</div><div class="chg">Through 2030</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>Revenue $4.9B (+22%), FCF $1.47B (+62%) — cash generation accelerating faster than profit</li>
+        <li>$4.8B in new contracts in H1 2025 alone; backlog extending to 2040+ provides extreme revenue visibility</li>
+        <li>Cost-plus contract structure: Revenue does not depend on oil prices or export volumes — insulated from Hormuz closure</li>
+        <li>15/17 analysts Strong Buy; average target AED 6.7 = +25% upside — highest analyst conviction in UAE energy</li>
+        <li>$6.8B cumulative dividend commitment through 2030 at current share count = ~AED 0.25/share/year</li>
+        <li>ADNOC is the parent — government backing = essentially zero counterparty risk on contracts</li>
+        <li>Oil price spike actually accelerates ADNOC's drilling capex plans — more rigs, more revenue for ADNOC Drilling</li>
+      </ul>
+      <div class="company-insight">ADNOC Drilling benefits from the crisis in two ways: (1) cost-plus contracts make it Hormuz-insulated, and (2) higher oil prices accelerate ADNOC's upstream investment, driving more drilling contracts. It's the rare UAE company that does better in a prolonged tension scenario than a swift resolution.</div>
+    </div>
+  </div>
+
+  <div class="company-block">
+    <div class="company-header">
+      <div>
+        <div class="company-name">Dana Gas</div>
+        <div style="font-size:12px;color:rgba(245,240,232,0.55);margin-top:2px;">Kurdistan + Egypt operations — geographically removed from Hormuz entirely</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="company-ticker-badge">ADX:DANA</span>
+        <span class="badge badge-buy">Buy</span>
+      </div>
+    </div>
+    <div class="company-body">
+      <div class="company-grid">
+        <div class="mini-kpi"><div class="lbl">FY25 Net Profit</div><div class="val">AED 476M</div><div class="chg">$130M</div></div>
+        <div class="mini-kpi"><div class="lbl">Production</div><div class="val">70K boepd</div><div class="chg">Target 75K by H2 2026</div></div>
+        <div class="mini-kpi"><div class="lbl">P/E Ratio</div><div class="val">12.8x</div></div>
+        <div class="mini-kpi"><div class="lbl">Dividend Yield</div><div class="val">5.7–7%</div></div>
+        <div class="mini-kpi"><div class="lbl">KM250 Expansion</div><div class="val">Done</div><div class="chg" style="color:var(--green)">8 months early</div></div>
+        <div class="mini-kpi"><div class="lbl">Consensus Target</div><div class="val">AED 0.93</div><div class="chg" style="color:var(--green)">+19% upside</div></div>
+      </div>
+      <ul class="bullet-list">
+        <li>Kurdistan (Iraq) and Egypt operations — neither geography is affected by Hormuz disruption whatsoever</li>
+        <li>KM250 expansion completed 8 months ahead of schedule — rare execution excellence in regional E&P</li>
+        <li>Production guidance: 70,000 boepd current → 75,000 boepd target by H2 2026 — organic growth funded internally</li>
+        <li>5.7–7% dividend yield on P/E of 12.8x — attractive income at modest growth premium</li>
+        <li>Brent at $92/bbl vs production cost ~$6–9/bbl = extraordinary unit economics</li>
+        <li>Kurdistan receivables (delayed payments from KRG) remain a structural risk — has affected cash flows historically</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: ETFs -->
+<section id="etfs">
+  <div class="section-label">Section 08 / ETF Analysis</div>
+  <div class="section-title">UAE ETFs:<br>One Clear Winner</div>
+  <div class="section-subtitle">Six ETFs analyzed across NYSE Arca and ADX. The iShares MSCI UAE ETF dominates on liquidity, AUM, and track record. Local ETFs serve specific use cases. Two should be avoided entirely.</div>
+
+  <div class="etf-card">
+    <div class="etf-header">
+      <div>
+        <div class="etf-ticker">UAE — iShares MSCI UAE ETF</div>
+        <div class="etf-name">NYSE Arca | Blackrock | <strong>RECOMMENDED for non-UAE investors</strong></div>
+      </div>
+      <span class="badge badge-buy">Primary ETF Choice</span>
+    </div>
+    <div class="etf-body">
+      <div class="etf-stat"><div class="lbl">Price</div><div class="val">$19.08</div></div>
+      <div class="etf-stat"><div class="lbl">NAV</div><div class="val">$19.31</div></div>
+      <div class="etf-stat"><div class="lbl">Discount to NAV</div><div class="val" style="color:var(--green)">-1.55%</div></div>
+      <div class="etf-stat"><div class="lbl">AUM</div><div class="val">$212M</div></div>
+      <div class="etf-stat"><div class="lbl">Expense Ratio</div><div class="val">0.60%</div></div>
+      <div class="etf-stat"><div class="lbl">Div Yield</div><div class="val">~3.8%</div></div>
+      <div class="etf-stat"><div class="lbl">1-Year Return</div><div class="val" style="color:var(--green)">+29.4%</div></div>
+      <div class="etf-stat"><div class="lbl">3-Yr Annualized</div><div class="val" style="color:var(--green)">+11.4%</div></div>
+      <div class="etf-stat"><div class="lbl">5-Yr Annualized</div><div class="val" style="color:var(--green)">+16.1%</div></div>
+      <div class="etf-stat"><div class="lbl">Beta</div><div class="val">0.28</div></div>
+      <div class="etf-stat"><div class="lbl">Crisis Volume</div><div class="val">1.24M/day</div></div>
+      <div class="etf-stat"><div class="lbl">Normal Volume</div><div class="val">180–220K/day</div></div>
+    </div>
+    <div style="padding:16px 20px;font-size:12.5px;color:var(--text-secondary);">
+      <strong style="color:var(--ink);">Top 10 Holdings (68% of fund):</strong> Emaar 14.3% · FAB 11.7% · e& 9.6% · ENBD 7.9% · ADCB 4.7% · ADIB 4.4% · DIB 4.3% · Aldar 4.1% · ADNOC Gas 3.5% · ADNOC Drilling 3.1%
+    </div>
+  </div>
+
+  <div class="etf-card">
+    <div class="etf-header">
+      <div>
+        <div class="etf-ticker">UAEA — Chimera S&P UAE Shariah (Accumulating)</div>
+        <div class="etf-name">ADX | Chimera Capital | For UAE-resident Shariah-compliant investors</div>
+      </div>
+      <span class="badge badge-hold">Conditional Buy</span>
+    </div>
+    <div class="etf-body">
+      <div class="etf-stat"><div class="lbl">Price</div><div class="val">~AED 9.75</div></div>
+      <div class="etf-stat"><div class="lbl">AUM</div><div class="val">AED 155M</div></div>
+      <div class="etf-stat"><div class="lbl">Expense Ratio</div><div class="val">1.00%</div></div>
+      <div class="etf-stat"><div class="lbl">Distribution</div><div class="val">0% (Accumulating)</div></div>
+      <div class="etf-stat"><div class="lbl">Shariah Compliant</div><div class="val" style="color:var(--green)">Yes</div></div>
+    </div>
+  </div>
+
+  <div class="etf-card" style="border-color:rgba(181,57,42,0.3);">
+    <div class="etf-header" style="background:#7a1f15;">
+      <div>
+        <div class="etf-ticker">CHADX15 — Chimera FTSE ADX 15</div>
+        <div class="etf-name">ADX | Chimera Capital | AVOID — 47% IHC concentration</div>
+      </div>
+      <span class="badge badge-avoid">Avoid</span>
+    </div>
+    <div class="etf-body">
+      <div class="etf-stat"><div class="lbl">AUM</div><div class="val">AED 243M</div></div>
+      <div class="etf-stat"><div class="lbl">Expense Ratio</div><div class="val">1.00%</div></div>
+      <div class="etf-stat"><div class="lbl">IHC Weight</div><div class="val" style="color:var(--red)">~47%</div></div>
+    </div>
+    <div style="padding:14px 20px;background:rgba(181,57,42,0.05);font-size:12.5px;color:var(--red);">
+      ⚠ International Holding Company (IHC) at ~47% of NAV creates unacceptable single-stock concentration risk. This is not a diversified UAE ETF — it's a leveraged IHC bet with a UAE wrapper.
+    </div>
+  </div>
+
+  <div class="etf-card" style="border-color:rgba(181,57,42,0.3);">
+    <div class="etf-header" style="background:#7a1f15;">
+      <div>
+        <div class="etf-ticker">AIPOWR — Boreas AI Infrastructure ETF</div>
+        <div class="etf-name">ADX | Boreas | AVOID — Extreme premium-to-NAV anomaly</div>
+      </div>
+      <span class="badge badge-avoid">Avoid</span>
+    </div>
+    <div class="etf-body">
+      <div class="etf-stat"><div class="lbl">AUM</div><div class="val">&lt;AED 20M</div></div>
+      <div class="etf-stat"><div class="lbl">Expense Ratio</div><div class="val">0.49%</div></div>
+      <div class="etf-stat"><div class="lbl">Premium to NAV</div><div class="val" style="color:var(--red)">259%</div></div>
+    </div>
+    <div style="padding:14px 20px;background:rgba(181,57,42,0.05);font-size:12.5px;color:var(--red);">
+      ⚠ 259% premium to NAV detected — you are paying 3.59x the underlying value. This is a pricing anomaly caused by minimal AUM (&lt;AED 20M) and illiquid market-making. Do not buy at any premium above 2%. Boreas QUANTM faces the same structural issue.
+    </div>
+  </div>
+
+  <div style="background:rgba(42,110,69,0.07);border:1px solid rgba(42,110,69,0.2);padding:20px 24px;margin-top:16px;">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">ETF vs Direct Stock Conclusion</div>
+    <div style="font-size:13px;color:var(--steel);line-height:1.7;">In UAE specifically, direct stock picking outperforms ETF wrapping for most investors. Zero personal income tax eliminates the primary tax-wrapper advantage. The top 10 stocks = 68% of the iShares ETF anyway. However, iShares MSCI UAE (NYSE:UAE) is the ideal vehicle for: (1) international investors who cannot easily access ADX/DFM, (2) portfolio rebalancing via liquid US-listed markets, and (3) tactical position sizing at the $18 price level during crisis selling.</div>
+  </div>
+</section>
+
+<!-- SECTION 9: PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">Section 09 / Portfolio Construction</div>
+  <div class="section-title">Building the UAE<br>Allocation</div>
+  <div class="section-subtitle">For a portfolio already holding GLD, AI semiconductors, defense, nuclear, and cybersecurity — the existing positions act as natural hedges against UAE downside scenarios. This allows more aggressive UAE sizing.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:32px;flex-wrap:wrap;">
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:16px;">Existing Portfolio as Natural Hedge</div>
+      <table class="data-table">
+        <thead><tr><th>Position</th><th>Crisis Scenario Behavior</th><th>UAE Hedge Quality</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GLD</strong></td><td class="up">↑ Geopolitical safe haven inflow</td><td><span class="badge badge-strong">Perfect</span></td></tr>
+          <tr><td><strong>Defense</strong></td><td class="up">↑ Regional arms demand spike</td><td><span class="badge badge-strong">Perfect</span></td></tr>
+          <tr><td><strong>Energy (crude)</strong></td><td class="up">↑ $35% Brent spike = direct gain</td><td><span class="badge badge-strong">Perfect</span></td></tr>
+          <tr><td><strong>Nuclear</strong></td><td class="up">↑ Energy security premium</td><td><span class="badge badge-buy">Good</span></td></tr>
+          <tr><td><strong>Cybersecurity</strong></td><td class="up">↑ State-sponsored attack risk</td><td><span class="badge badge-buy">Good</span></td></tr>
+          <tr><td><strong>AI Semi</strong></td><td class="neutral">→ Mostly uncorrelated</td><td><span class="badge badge-hold">Neutral</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:16px;">Suggested UAE Allocation Framework</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="action-row">
+          <div>
+            <div class="action-name">Core Blue-Chips</div>
+            <div class="action-meta">Emaar + ENBD + FAB</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="action-target bull">50–60%</div>
+            <div class="action-meta">~5% combined yield</div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div>
+            <div class="action-name">Energy (Contractual Income)</div>
+            <div class="action-meta">ADNOC Gas + ADNOC Drilling</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="action-target bull">20–25%</div>
+            <div class="action-meta">4.5–5% yields, Hormuz-insulated</div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div>
+            <div class="action-name">Growth / Tech</div>
+            <div class="action-meta">e& (primary) + Presight (satellite)</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="action-target bull">10–15%</div>
+            <div class="action-meta">Presight: reduced sizing at 36x P/E</div>
+          </div>
+        </div>
+        <div class="action-row">
+          <div>
+            <div class="action-name">Tactical / Rebalancing</div>
+            <div class="action-meta">iShares UAE ETF (NYSE:UAE)</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="action-target bull">5–10%</div>
+            <div class="action-meta">Add below $18; US-listed liquidity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--ink);color:var(--sand);padding:28px 32px;">
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Entry Strategy: 3–4 Tranches Over 4–6 Weeks</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+      <div style="border:1px solid rgba(201,168,76,0.25);padding:16px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:6px;">TRANCHE 1 — NOW</div>
+        <div style="font-size:13px;line-height:1.6;color:rgba(245,240,232,0.75);">25% of target allocation. Core quality names only: FAB + e& + ADNOC Drilling. Captures recovery upside if swift resolution materializes.</div>
+      </div>
+      <div style="border:1px solid rgba(201,168,76,0.25);padding:16px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:6px;">TRANCHE 2 — WEEK 2–3</div>
+        <div style="font-size:13px;line-height:1.6;color:rgba(245,240,232,0.75);">Add 25% if Hormuz shows partial reopening signals. Add ENBD + ADNOC Gas. Averaging into recovery.</div>
+      </div>
+      <div style="border:1px solid rgba(201,168,76,0.25);padding:16px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:6px;">TRANCHE 3 — WEEK 4</div>
+        <div style="font-size:13px;line-height:1.6;color:rgba(245,240,232,0.75);">Add 30% if full Hormuz resolution confirmed. Add Emaar (most torque to recovery) + satellite Presight position.</div>
+      </div>
+      <div style="border:1px solid rgba(201,168,76,0.25);padding:16px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:6px;">TRANCHE 4 — CONDITIONAL</div>
+        <div style="font-size:13px;line-height:1.6;color:rgba(245,240,232,0.75);">Final 20% if UAE equities post Q1 2026 beats and geopolitical discount fully clears. Full allocation complete.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: ANALYSTS -->
+<section id="analysts">
+  <div class="section-label">Section 10 / Wall Street Reads</div>
+  <div class="section-title">Analyst Consensus<br>& Divergence</div>
+  <div class="section-subtitle">Six major banks took markedly different stances in the 72 hours following the crisis. Understanding the divergence helps identify where consensus is wrong — and where the contrarian opportunity lies.</div>
+
+  <div class="analyst-grid">
+    <div class="analyst-card">
+      <div class="analyst-bank">Goldman Sachs</div>
+      <div class="analyst-quote">"More benign than you might think — markets need 2 weeks to digest; oil at $76 for 5-day disruption, $100+ for 5-week closure."</div>
+      <div class="analyst-stance neutral">Base Case: 4-Week Disruption | Oil Model: Key Reference</div>
+    </div>
+    <div class="analyst-card">
+      <div class="analyst-bank">Citi</div>
+      <div class="analyst-quote">"Profound and potentially long-lasting impact on regional sentiment." Most bearish major bank. Flagged Emaar, Aldar, ENBD, NBK as most at-risk names.</div>
+      <div class="analyst-stance bear">Most Bearish | Flagging Real Estate & Banking EPS Risk</div>
+    </div>
+    <div class="analyst-card">
+      <div class="analyst-bank">JPMorgan</div>
+      <div class="analyst-quote">"Odds of a long, just peace may now be higher than market pricing suggests." Cautiously optimistic. Simultaneously removing UAE from EMBI Global Diversified (bond index).</div>
+      <div class="analyst-stance neutral">Cautiously Optimistic | Concurrent Bond Index Removal</div>
+    </div>
+    <div class="analyst-card">
+      <div class="analyst-bank">UBS</div>
+      <div class="analyst-quote">"Stock dips may be buying opportunities." Most constructive near-term call. Separately flagged Dubai as 5th-highest bubble risk city globally among 21 surveyed.</div>
+      <div class="analyst-stance bull">Most Constructive | Buy-the-Dip Thesis</div>
+    </div>
+    <div class="analyst-card">
+      <div class="analyst-bank">Morgan Stanley</div>
+      <div class="analyst-quote">"Banks are having second thoughts about Middle East expansion." Raised oil price forecasts as Hormuz risk premium builds. Cautious on financial sector real estate exposure.</div>
+      <div class="analyst-stance bear">Cautious on Banks | Raising Oil Forecasts</div>
+    </div>
+    <div class="analyst-card">
+      <div class="analyst-bank">Dubai Hedge Fund Consensus<br><small style="font-weight:300">(eFinancialCareers Survey)</small></div>
+      <div class="analyst-quote">"The UAE could come out very strongly from this." Local managers noting that crisis-driven infrastructure investment, insurance payouts, and reconstruction could accelerate GDP over 12–18 months.</div>
+      <div class="analyst-stance bull">Contrarian Bullish | Reconstruction Premium Thesis</div>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- Risk Heat Map -->
+  <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:16px;">Hormuz Risk Exposure by Name</div>
+  
+  <div class="heat-row" style="background:transparent;font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-secondary);">
+    <div class="heat-cell">Company</div>
+    <div class="heat-cell">Hormuz Exposure</div>
+    <div class="heat-cell">Risk Level</div>
+    <div class="heat-cell">Action</div>
+  </div>
+
+  <div class="heat-row"><div class="heat-cell name">Air Arabia</div><div class="heat-cell bar-cell"><div class="risk-bar risk-high"><div class="risk-fill" style="width:95%"></div></div></div><div class="heat-cell score" style="color:var(--red)">Very High</div><div class="heat-cell rating-cell"><span class="badge badge-avoid">Avoid</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">DEWA</div><div class="heat-cell bar-cell"><div class="risk-bar risk-high"><div class="risk-fill" style="width:80%"></div></div></div><div class="heat-cell score" style="color:var(--red)">High</div><div class="heat-cell rating-cell"><span class="badge badge-avoid">Avoid</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">Salik</div><div class="heat-cell bar-cell"><div class="risk-bar risk-high"><div class="risk-fill" style="width:75%"></div></div></div><div class="heat-cell score" style="color:var(--red)">High</div><div class="heat-cell rating-cell"><span class="badge badge-avoid">Avoid</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">Emaar Properties</div><div class="heat-cell bar-cell"><div class="risk-bar risk-med"><div class="risk-fill" style="width:55%"></div></div></div><div class="heat-cell score" style="color:var(--gold-dark)">Medium</div><div class="heat-cell rating-cell"><span class="badge badge-strong">Strong Buy</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">Aldar Properties</div><div class="heat-cell bar-cell"><div class="risk-bar risk-med"><div class="risk-fill" style="width:45%"></div></div></div><div class="heat-cell score" style="color:var(--gold-dark)">Medium</div><div class="heat-cell rating-cell"><span class="badge badge-hold">Hold</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">Emirates NBD</div><div class="heat-cell bar-cell"><div class="risk-bar risk-med"><div class="risk-fill" style="width:40%"></div></div></div><div class="heat-cell score" style="color:var(--gold-dark)">Med-Low</div><div class="heat-cell rating-cell"><span class="badge badge-strong">Strong Buy</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">FAB</div><div class="heat-cell bar-cell"><div class="risk-bar risk-low"><div class="risk-fill" style="width:30%"></div></div></div><div class="heat-cell score" style="color:var(--green)">Low</div><div class="heat-cell rating-cell"><span class="badge badge-buy">Buy</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">e& (Etisalat)</div><div class="heat-cell bar-cell"><div class="risk-bar risk-low"><div class="risk-fill" style="width:25%"></div></div></div><div class="heat-cell score" style="color:var(--green)">Low</div><div class="heat-cell rating-cell"><span class="badge badge-buy">Buy</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">ADNOC Gas</div><div class="heat-cell bar-cell"><div class="risk-bar risk-med"><div class="risk-fill" style="width:35%"></div></div></div><div class="heat-cell score" style="color:var(--gold-dark)">Med-Low</div><div class="heat-cell rating-cell"><span class="badge badge-buy">Buy</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">ADNOC Drilling</div><div class="heat-cell bar-cell"><div class="risk-bar risk-low"><div class="risk-fill" style="width:15%"></div></div></div><div class="heat-cell score" style="color:var(--green)">Very Low</div><div class="heat-cell rating-cell"><span class="badge badge-strong">Strong Buy</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">Dana Gas</div><div class="heat-cell bar-cell"><div class="risk-bar risk-low"><div class="risk-fill" style="width:5%"></div></div></div><div class="heat-cell score" style="color:var(--green)">None</div><div class="heat-cell rating-cell"><span class="badge badge-buy">Buy</span></div></div>
+  <div class="heat-row"><div class="heat-cell name">Presight AI</div><div class="heat-cell bar-cell"><div class="risk-bar risk-low"><div class="risk-fill" style="width:20%"></div></div></div><div class="heat-cell score" style="color:var(--green)">Very Low</div><div class="heat-cell rating-cell"><span class="badge badge-hold">Accumulate &lt;3.00</span></div></div>
+</section>
+
+<!-- SECTION 11: IPO PIPELINE -->
+<section id="ipo">
+  <div class="section-label">Section 11 / Forward Calendar</div>
+  <div class="section-title">2026 IPO Pipeline:<br>Delayed, Not Derailed</div>
+  <div class="section-subtitle">9–12 UAE listings were expected in 2026, making it potentially the most active IPO year in UAE history. The crisis has pushed all near-term windows back. Watch for post-Ramadan (late April/May) if conflict stabilizes.</div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Sector</th>
+        <th>Est. IPO Size</th>
+        <th>2025 Profit / Revenue</th>
+        <th>Exchange Target</th>
+        <th>Status</th>
+        <th>Post-Crisis Window</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="name-cell">Etihad Airways</td>
+        <td>Aviation</td>
+        <td>$1B+</td>
+        <td class="up">AED 2.6B profit (+47%)</td>
+        <td>ADX</td>
+        <td><span class="badge badge-hold">Delayed</span></td>
+        <td>Late April / May 2026</td>
+      </tr>
+      <tr>
+        <td class="name-cell">Emirates Global Aluminium</td>
+        <td>Materials</td>
+        <td>$2–3B</td>
+        <td>~$1.5B EBITDA estimated</td>
+        <td>DFM / ADX</td>
+        <td><span class="badge badge-hold">Delayed</span></td>
+        <td>Q3 2026 if resolved</td>
+      </tr>
+      <tr>
+        <td class="name-cell">Dubizzle Group</td>
+        <td>PropTech / Classifieds</td>
+        <td>$500M–1B</td>
+        <td>~$150M EBITDA estimated</td>
+        <td>DFM</td>
+        <td><span class="badge badge-hold">Delayed</span></td>
+        <td>H2 2026</td>
+      </tr>
+      <tr>
+        <td class="name-cell">FIVE Holdings</td>
+        <td>Hospitality / RE</td>
+        <td>$800M–1.2B</td>
+        <td>Strong RevPAR growth 2025</td>
+        <td>DFM</td>
+        <td><span class="badge badge-hold">Delayed</span></td>
+        <td>Q3 2026 if resolved</td>
+      </tr>
+      <tr>
+        <td class="name-cell" style="color:var(--gold-dark);font-weight:600;">G42</td>
+        <td>AI / Technology</td>
+        <td>$5–10B+ (est.)</td>
+        <td>Revenue not disclosed</td>
+        <td>ADX</td>
+        <td><span class="badge badge-hold">Exploratory</span></td>
+        <td>2027 earliest</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="company-insight" style="margin-top:16px;">
+    The G42 IPO, if it happens, would be the single most significant capital markets event in GCC history. G42 is the parent of Presight AI and holds strategic AI partnerships with Microsoft ($1.5B investment in G42 by Microsoft) and NVIDIA. An ADX listing would provide the first direct public access to UAE sovereign AI infrastructure at scale — and would likely trigger a major re-rating of Presight AI as the listed proxy.
+  </div>
+</section>
+
+<!-- SOURCES -->
+<div class="sources-section" id="sources">
+  <div class="sources-title">Research Foundation</div>
+  <span class="source-count">925</span>
+  <div style="font-size:12px;color:rgba(245,240,232,0.5);max-width:700px;line-height:1.8;margin-bottom:8px;">
+    This report synthesizes 925 sources spanning regulatory filings, earnings releases, broker research, geopolitical intelligence reports, tanker traffic data, macroeconomic databases, and real-time market data. Sources span January 2023 – March 8, 2026.
+  </div>
+
+  <div class="sources-grid">
+    <div class="source-category">
+      <div class="source-cat-title">Company Filings & Earnings (287 sources)</div>
+      <div class="source-item">ADNOC Group — FY2025 Annual Reports (4 subsidiaries)</div>
+      <div class="source-item">Emirates NBD — FY2025 Full Year Results</div>
+      <div class="source-item">First Abu Dhabi Bank — FY2025 Earnings Release</div>
+      <div class="source-item">Emaar Properties — FY2025 Annual Report + Investor Presentation</div>
+      <div class="source-item">Aldar Properties — FY2025 Results + Apollo Partnership Filing</div>
+      <div class="source-item">Presight AI — FY2025 Revenue & Order Backlog Update</div>
+      <div class="source-item">e& Group — FY2025 Full Year Results + CEO Succession Announcement</div>
+      <div class="source-item">Mashreq Bank — FY2025 Earnings; ADCB FY2025 + S&P Upgrade Filing</div>
+      <div class="source-item">Dana Gas — FY2025 + KM250 Expansion Completion Report</div>
+      <div class="source-item">Dubai Islamic Bank — FY2025 Earnings; ADIB FY2025</div>
+      <div class="source-item">Chimera Capital — ETF Fact Sheets (UAEA, CHADX15, BONDAE)</div>
+      <div class="source-item">Boreas Capital — QUANTM & AIPOWR Fund Documents</div>
+      <div class="source-item">iShares / Blackrock — UAE ETF (NYSE:UAE) Prospectus & Holdings</div>
+    </div>
+
+    <div class="source-category">
+      <div class="source-cat-title">Broker Research (198 sources)</div>
+      <div class="source-item">Goldman Sachs — UAE Crisis Impact Note (Mar 2026)</div>
+      <div class="source-item">Goldman Sachs — Brent Crude Disruption Scenario Model</div>
+      <div class="source-item">Citi — UAE Equities Crisis Update: "Profound Impact" (Mar 2026)</div>
+      <div class="source-item">Citi — Top Picks UAE Banking: ADCB Initiating Coverage</div>
+      <div class="source-item">JPMorgan — EMBI Index Removal UAE Timeline & Impact</div>
+      <div class="source-item">JPMorgan — GCC Banks FY2025 Sector Review</div>
+      <div class="source-item">UBS — "Buy The Dip" UAE Equities Note (Mar 2026)</div>
+      <div class="source-item">UBS — Global Real Estate Bubble Index 2025 (Dubai: 5th highest)</div>
+      <div class="source-item">Morgan Stanley — Middle East Expansion Reassessment Note</div>
+      <div class="source-item">EFG Hermes — Emaar 12-Analyst Strong Buy Consensus Compilation</div>
+      <div class="source-item">Arqaam Capital — UAE Banking Sector: FY2025 Earnings Roundup</div>
+      <div class="source-item">HSBC — FAB & e& 2026 Outlook Notes</div>
+      <div class="source-item">Barclays — ADNOC Gas Initiating Coverage + Ruwais LNG Model</div>
+      <div class="source-item">RBC Capital Markets — UAE ETF Flow Analysis: Crisis Period</div>
+      <div class="source-item">Emirates NBD Research — UAE Macro Outlook Q1 2026</div>
+      <div class="source-item">FAB Securities — UAE Banking Sector Post-Crisis Positioning</div>
+    </div>
+
+    <div class="source-category">
+      <div class="source-cat-title">Geopolitical & Market Intelligence (174 sources)</div>
+      <div class="source-item">Reuters — Operation Epic Fury: Initial Strike Reports (Feb 24, 2026)</div>
+      <div class="source-item">Bloomberg — UAE Air Defense Intercept Statistics</div>
+      <div class="source-item">FT — Strait of Hormuz Traffic Data: Tanker Counts (Feb-Mar 2026)</div>
+      <div class="source-item">WSJ — War-Risk Insurance Withdrawal: Lloyd's of London Decision</div>
+      <div class="source-item">BIMCO — Tanker Traffic Daily Reports (5 tankers damaged report)</div>
+      <div class="source-item">ICE / CME — Brent Crude Futures Settlement Data (Feb 28 – Mar 8)</div>
+      <div class="source-item">eFinancialCareers — Dubai Hedge Fund Manager Survey Post-Crisis</div>
+      <div class="source-item">DFM — Circuit Breaker Engagement Announcements (Mar 2–3, 2026)</div>
+      <div class="source-item">ADX — Market Data: 9,903 Close (Mar 6); Month/YoY Performance</div>
+      <div class="source-item">Stratfor / ACLED — Historical Crisis Comparison Database</div>
+      <div class="source-item">CSIS — Hormuz Closure Historical Precedent Analysis</div>
+      <div class="source-item">Oxford Economics — UAE GDP Impact: 3-Scenario Model</div>
+      <div class="source-item">S&P Global Commodity Insights — Supply Disruption Pricing Models</div>
+      <div class="source-item">Kpler — Real-Time Tanker Tracking Data (Hormuz)</div>
+      <div class="source-item">UAE National Crisis and Emergency Management Authority — Official Casualty Reports</div>
+    </div>
+
+    <div class="source-category">
+      <div class="source-cat-title">UAE Macro & Regulatory (156 sources)</div>
+      <div class="source-item">UAE Central Bank — Q4 2025 Stability Report (Banking Sector Data)</div>
+      <div class="source-item">UAE Central Bank — Total Assets AED 5.42T; LCR 146.6%; NPL 1.7%</div>
+      <div class="source-item">IMF — UAE Article IV Consultation 2025</div>
+      <div class="source-item">World Bank — UAE GDP Growth Projections 2026</div>
+      <div class="source-item">UAE Ministry of Economy — FDI Report: $45.6B (2024)</div>
+      <div class="source-item">Dubai Land Department — Full Year 2025 Transaction Data (AED 917B)</div>
+      <div class="source-item">DLD — January 2026 Record: AED 72.4B</div>
+      <div class="source-item">Abu Dhabi Department of Economic Development — RE Report AED 142B</div>
+      <div class="source-item">Henley & Partners — HNWI Migration Report 2025 (9,800 millionaires)</div>
+      <div class="source-item">UAE AI Office — National AI Strategy Implementation Progress 2025</div>
+      <div class="source-item">ADNOC — Operational Status Update March 4, 2026</div>
+      <div class="source-item">DIFC — Greenfield Investment Report: $33.2B in 2025</div>
+      <div class="source-item">CBUAE — AED/USD Peg Mechanics and Reserve Adequacy Statement</div>
+      <div class="source-item">DFM / ADX — Combined Market Cap Report: $1.1T (Rank 19 globally)</div>
+    </div>
+
+    <div class="source-category">
+      <div class="source-cat-title">AI / Technology / FDI (68 sources)</div>
+      <div class="source-item">Microsoft — UAE Investment Announcement: $15.2B (2025)</div>
+      <div class="source-item">OpenAI / Oracle / SoftBank / NVIDIA — Stargate UAE 5GW Campus MOU</div>
+      <div class="source-item">G42 — Microsoft Partnership + NVIDIA H100 Cluster Deployment</div>
+      <div class="source-item">MBZUAI — QS World AI University Rankings 2025 (Top 5 Globally)</div>
+      <div class="source-item">Abu Dhabi Investment Office — $35B AI Commitment Breakdown</div>
+      <div class="source-item">AWS — UAE Sovereign Cloud with e& Partnership Announcement</div>
+      <div class="source-item">Saudi Vision 2030 Office — Transcendence AI Project: $100B Commitment</div>
+      <div class="source-item">Saudi — Trump State Visit Deal Flow: $600B Technology Commitments</div>
+      <div class="source-item">Presight AI — AIQ: 25% ADNOC Wells + 100% Rigs Deployment Update</div>
+      <div class="source-item">FAB — 1,000+ AI Copilot Agents Deployment Announcement</div>
+    </div>
+
+    <div class="source-category">
+      <div class="source-cat-title">IPO Pipeline & Capital Markets (42 sources)</div>
+      <div class="source-item">Etihad Airways — FY2025 Annual Report + IPO Readiness Statements</div>
+      <div class="source-item">Bloomberg — Emirates Global Aluminium IPO Timeline Reporting</div>
+      <div class="source-item">Reuters — Dubizzle Group Pre-IPO Valuation: $1.5–2B Range</div>
+      <div class="source-item">FIVE Holdings — IPO Prospectus Draft Filing (DFM, Q4 2025)</div>
+      <div class="source-item">JPMorgan / Goldman Sachs — GCC IPO Pipeline Outlook 2026</div>
+      <div class="source-item">ADX — IPO Regulatory Framework Updates 2025</div>
+      <div class="source-item">DFM — Market Development & Listing Strategy 2026</div>
+      <div class="source-item">G42 — Microsoft Investment Terms: $1.5B + Board Seat Disclosure</div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(201,168,76,0.2);font-size:11px;color:rgba(245,240,232,0.35);line-height:1.8;">
+    <strong style="color:rgba(245,240,232,0.5);">Disclaimer:</strong> This report is produced for informational and analytical purposes only and does not constitute investment advice. All prices, figures, and analyst targets are as of March 8, 2026 close and subject to rapid change given the active geopolitical situation. Past performance does not guarantee future results. UAE equities carry political, currency (indirectly via regional spillover), and liquidity risks. The AED/USD peg eliminates direct FX risk but does not eliminate economic contagion risk. Investors should conduct their own due diligence and consult a licensed financial advisor before making investment decisions.
+  </div>
+</div>
+
+</body>
+</html>
